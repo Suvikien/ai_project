@@ -22,16 +22,21 @@ function App() {
   };
   return (
     <>
-      <div className='relative min-h-screen overflow-hidden'>
+      <div className='relative min-h-screen overflow-hidden bg-white'>
+
         <form onSubmit={handleSubmit}>
-          <input
-              type='text'
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              className='border-1 border-black'
-          />
           <div className='p-6 flex items-center justify-center bg-violet-300'>
             {response}
+          </div>
+          <div className='h-screen flex flex-col justify-end items-center'>
+            <div className='bg-[#D0CCD0] py-5 w-full max-w-7xl mb-20 rounded-2xl'>
+              <input
+                  type='text'
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  className=''
+              />
+            </div>
           </div>
         </form>
       </div>
