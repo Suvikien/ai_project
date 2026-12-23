@@ -17,11 +17,11 @@ app.get('/', (req: Request, res: Response) => {
 
 app.post('/api/chat', async (req: Request, res: Response) => {
     try{
-        const interaction = await ai.interactions.create({
+        const interaction = await ai.interactions.create({ // create the interaction, the input is what ever the user sends
             model: "gemini-helium",
             input: req.body.prompt
         });
-        res.json({reply: interaction.output_text});
+        res.json({reply: interaction.output_text}); // reply is the kew name, holding the text which sends back
     }catch(err){
         console.log(err);
         res.status(500).send('Internal Server Error');

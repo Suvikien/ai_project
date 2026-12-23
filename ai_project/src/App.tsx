@@ -1,42 +1,80 @@
 import {useState} from "react";
 
+type Message = {
+  id: number;
+  text: string;
+  sender: "user" | "bot";
+}
+
 function App() {
   const [text, setText] = useState<String>('');
   const [response, setResponse] = useState<string>('');
+  const [messages, setMessages] = useState<Message[]>([]);
 
   const handleSubmit = async (e: React.FormEvent)=> {
     e.preventDefault();
 
+    const userMessage: Message = {
+      id: Date.now(),
+      sender: "user",
+      text,
+    };
+
+    setMessages((prev) => [...prev, userMessage]); // (prev) prevents overwriting previous messages. ...prev is a spread operator, putting each message into a new array
+    setText(""); // Clear the input
+
     try{
-      const response = await fetch("http://localhost:3000/api/chat", {
+      const response = await fetch("http://localhost:3000/api/chat", { // fetch api chat,
         method: "POST",
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ prompt: text })
+        body: JSON.stringify({ prompt: text }) // send the user input to to the api
       })
 
-      const data = await response.json();
-      setResponse(data.reply);
+      const data = await response.json(); // turn the response into json
+      setResponse(data.reply); // matching the reply variable (backend) and assigning it to a variable
+
+      const botMessage: Message = { // set of rules for the message to follow
+        id: Date.now() + 1,
+        sender: "bot",
+        text: data.reply
+      }
+
+      setMessages((prev) => [...prev, botMessage]); // (prev) prevents overwriting previous messages. ...prev is a spread operator, putting each message into a new array
     }catch(err){
       console.log(err);
     }
   };
+
   return (
     <>
       <div className='relative min-h-screen overflow-hidden bg-white'>
-
         <form onSubmit={handleSubmit}>
-          <div className='p-6 flex items-center justify-center bg-violet-300'>
-            {response}
-          </div>
-          <div className='h-screen flex flex-col justify-end items-center'>
-            <div className='bg-[#D0CCD0] py-5 w-full max-w-7xl mb-20 rounded-2xl'>
+          <div className='h-screen flex flex-col items-center'>
+            <div className='w-full max-w-7xl h-full p-6 flex gap-20 flex-col justify-end items-end'>
+              {messages.map((msg: Message) => ( // have to map to add each message
+                  <div
+                      key={msg.id}
+                      className={`rounded-lg shadow-md p-2 ${
+                          msg.sender === 'user'
+                              ? 'self-end bg-[#1C6E8C] text-white' // if the sender is user, these are the properties
+                              : 'self-start bg-white text-black' // if not, these are the properties
+                      }`}
+                  >
+                    {msg.text}
+                  </div>
+              ))}
+            </div>
+            <div className='bg-[#D0CCD0] py-5 w-full max-w-7xl mb-20 rounded-2xl shadow-lg shadow-gray-300'>
               <input
                   type='text'
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  className=''
+                  className='w-full mx-5 focus:outline-none font-semibold'
               />
             </div>
+          </div>
+          <div className='p-6 flex items-center justify-center bg-violet-300'>
+            {response}
           </div>
         </form>
       </div>
