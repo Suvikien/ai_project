@@ -18,7 +18,7 @@ app.get('/', (req: Request, res: Response) => {
 app.post('/api/chat', async (req: Request, res: Response) => {
     try{
         const interaction = await ai.interactions.create({ // create the interaction, the input is what ever the user sends
-            model: "gemini-helium",
+            model: "gemini-3.8-flash",
             input: req.body.prompt
         });
         res.json({reply: interaction.output_text}); // reply is the kew name, holding the text which sends back
@@ -30,4 +30,4 @@ app.post('/api/chat', async (req: Request, res: Response) => {
 
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
-});
+});f
