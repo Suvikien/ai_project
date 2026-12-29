@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
 type Message = {
   id: number;
@@ -6,12 +6,46 @@ type Message = {
   sender: "user" | "bot";
 }
 
+const botLoading: string[] = [
+    "Pondering...",
+    "Thinking...",
+    "Processing...",
+    "Tiding...",
+]
+
+
 function App() {
   const [text, setText] = useState<String>('');
   const [messages, setMessages] = useState<Message[]>([]);
+  const [loading, setLoading] = useState(0);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => { //useEffect to create timer
+    if(!isLoading) return; // exit the effect if its not loading
+
+    const loadingMessage = setInterval(() => { //setInterval executes after a specified amount of time
+      setLoading((prevIndex) => { //prevIndex is the parameter (originally set at 0)
+        const nextIndex = prevIndex + 1;
+
+        if (nextIndex >= botLoading.length) {
+          return 0;
+        }
+
+        return nextIndex;
+      });
+    },1500)
+
+    return () => { //function to run code later, not immediately
+      clearInterval(loadingMessage);
+    }
+
+  }, [isLoading]); // Dependency array, reruns when isLoading changes
 
   const handleSubmit = async (e: React.FormEvent)=> {
     e.preventDefault();
+
+    setIsLoading(true);
+    setLoading(0);
 
     const userMessage: Message = {
       id: Date.now(),
@@ -42,6 +76,8 @@ function App() {
 
     catch(err){
       console.log(err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -63,6 +99,7 @@ function App() {
                     {msg.text}
                   </div>
               ))}
+              {isLoading && <div className='p-2 rounded-lg shadow-md self-start bg-white text-black'>{botLoading[loading]}</div>} {/* If isLoading is true, display the div; otherwise, display nothing. */}
             </div>
             <div className='bg-[#D0CCD0] py-5 w-full max-w-7xl mb-20 rounded-2xl shadow-lg shadow-gray-300'>
               <input
