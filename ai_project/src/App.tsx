@@ -85,28 +85,30 @@ function App() {
     <>
       <div className='relative min-h-screen overflow-hidden bg-white'>
         <form onSubmit={handleSubmit}> {/* wrapped in form onSubmit for a enter to send behavior */}
-          <ul className='w-full max-w-7xl h-full p-6 flex gap-20 flex-col justify-end items-end'>
-            {messages.map((msg: Message) => ( // have to map to add each messages. msg: Message is telling it to follow the structure
-                <li
-                    key={msg.id}
-                    className={`rounded-lg shadow-md p-2 ${
-                        msg.sender === 'user'
-                            ? 'self-end bg-[#1C6E8C] text-white' // if the sender is user, these are the properties
-                            : 'self-start bg-white text-black' // if not, these are the properties
-                    }`}
-                >
-                  {msg.text}
-                </li>
-            ))}
-            {isLoading && <li className='p-2 rounded-lg shadow-md self-start bg-white text-black'>{botLoading[loading]}</li>} {/* If isLoading is true, display the div; otherwise, display nothing. */}
-          </ul>
-          <div className='bg-[#D0CCD0] py-5 w-full max-w-7xl mb-20 rounded-2xl shadow-lg shadow-gray-300'>
-            <input
-                type='text'
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                className='w-full mx-5 focus:outline-none font-semibold'
-            />
+          <div className='h-screen flex flex-col justify-end items-center'>
+            <ul className='max-w-7xl p-6 h-full w-full justify-end flex gap-20 flex-col'>
+              {messages.map((msg: Message) => ( // have to map to add each messages. msg: Message is telling it to follow the structure
+                  <li
+                      key={msg.id}
+                      className={`rounded-lg shadow-md p-2 ${
+                          msg.sender === 'user'
+                              ? 'self-end bg-[#1C6E8C] text-white' // if the sender is user, these are the properties
+                              : 'self-start bg-white text-black' // if not, these are the properties
+                      }`}
+                  >
+                    {msg.text}
+                  </li>
+              ))}
+              {isLoading && <li className='p-2 rounded-lg shadow-md self-start bg-white text-black'>{botLoading[loading]}</li>} {/* If isLoading is true, display the div; otherwise, display nothing. */}
+            </ul>
+            <div className='bg-[#D0CCD0] py-5 w-full max-w-7xl mb-20 rounded-2xl shadow-lg shadow-gray-300'>
+              <input
+                  type='text'
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  className='w-full mx-5 focus:outline-none font-semibold'
+              />
+            </div>
           </div>
         </form>
       </div>
